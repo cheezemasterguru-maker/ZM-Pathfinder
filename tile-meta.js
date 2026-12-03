@@ -192,7 +192,73 @@ window.ZM_TILE_META = {
       }
     },
 
-    "DEEP 3": {
+        "DEEP 3": {
+
+      "Chamber 1": {
+        tiles: {
+          "0,2": { object: "gems" },
+          "0,5": { object: "chest", subtype: "iron" },
+          "1,3": { object: "essence" },
+          "1,4": { object: "essence" },
+          "2,2": { object: "gems" },
+          "3,3": { object: "badges" },
+          "4,0": { object: "chest", subtype: "wood" },
+          "4,2": { object: "badges" },
+          "4,3": { object: "chest", subtype: "iron" },
+          "4,4": { object: "badges" },
+          "5,3": { object: "badges" },
+          "5,6": { object: "gems" },
+          "6,3": { object: "essence" },
+          "7,3": { object: "chest", subtype: "wood" },
+          "7,4": { object: "essence" },
+          "9,2": { object: "badges" }
+        }
+      },
+
+      "Chamber 2": {
+        tiles: {
+          "0,1": { object: "gems" },
+          "0,4": { object: "chest", subtype: "wood" },
+          "1,3": { object: "badges" },
+          "1,6": { object: "badges" },
+          "2,2": { object: "gems" },
+          "2,4": { object: "essence" },
+          "3,3": { object: "chest", subtype: "iron" },
+          "4,0": { object: "essence" },
+          "4,2": { object: "badges" },
+          "5,3": { object: "gems" },
+          "6,4": { object: "chest", subtype: "wood" },
+          "6,6": { object: "stickers" },
+          "7,2": { object: "essence" },
+          "7,3": { object: "essence" },
+          "7,5": { object: "badges" }
+        }
+      },
+
+      "Chamber 3": {
+        tiles: {
+          "0,2": { object: "gems" },
+          "0,6": { object: "stickers" },
+          "1,3": { object: "chest", subtype: "wood" },
+          "1,4": { object: "gems" },
+          "3,2": { object: "gems" },
+          "3,3": { object: "chest", subtype: "wood" },
+          "4,1": { object: "chest", subtype: "iron" },
+          "5,3": { object: "essence" },
+          "5,4": { object: "essence" },
+          "6,3": { object: "essence" },
+          "6,4": { object: "essence" },
+          "7,2": { object: "badges" },
+          "7,3": { object: "badges" },
+          "8,2": { object: "badges" },
+          "8,3": { object: "badges" },
+          "9,1": { object: "gems" },
+          "9,4": { object: "chest", subtype: "wood" }
+        }
+      }
+    },
+
+    "DEEP 4": {
 
       "Chamber 1": {
         tiles: {
@@ -253,77 +319,7 @@ window.ZM_TILE_META = {
           "10,3": { object: "badges" }
         }
       }
-    },
-
-    "DEEP 4": {
-
-      "Chamber 1": {
-        tiles: {
-          "0,2": { object: "gems" },
-          "0,4": { object: "badges" },
-          "0,5": { object: "chest", subtype: "iron" },
-          "1,3": { object: "essence" },
-          "1,4": { object: "essence" },
-          "2,2": { object: "gems" },
-          "4,0": { object: "chest", subtype: "wood" },
-          "4,2": { object: "badges" },
-          "4,3": { object: "chest", subtype: "iron" },
-          "4,4": { object: "badges" },
-          "5,3": { object: "badges" },
-          "5,6": { object: "gems" },
-          "6,3": { object: "essence" },
-          "7,3": { object: "chest", subtype: "wood" },
-          "7,4": { object: "essence" },
-          "9,2": { object: "badges" }
-        }
-      },
-
-      "Chamber 2": {
-        tiles: {
-          "0,1": { object: "gems" },
-          "0,4": { object: "chest", subtype: "wood" },
-          "1,3": { object: "badges" },
-          "1,6": { object: "badges" },
-          "2,2": { object: "gems" },
-          "2,4": { object: "essence" },
-          "3,3": { object: "chest", subtype: "iron" },
-          "4,0": { object: "essence" },
-          "4,2": { object: "badges" },
-          "5,3": { object: "gems" },
-          "6,4": { object: "chest", subtype: "wood" },
-          "6,6": { object: "stickers" },
-          "7,2": { object: "essence" },
-          "7,3": { object: "essence" },
-          "7,5": { object: "badges" }
-        }
-      },
-
-      "Chamber 3": {
-        tiles: {
-          "0,2": { object: "gems" },
-          "0,6": { object: "stickers" },
-          "1,3": { object: "chest", subtype: "wood" },
-          "1,4": { object: "gems" },
-          "3,2": { object: "gems" },
-          "3,3": { object: "chest", subtype: "wood" },
-          "4,1": { object: "chest", subtype: "iron" },
-          "5,3": { object: "essence" },
-          "5,4": { object: "essence" },
-          "6,3": { object: "essence" },
-          "6,4": { object: "essence" },
-          "7,2": { object: "badges" },
-          "7,3": { object: "badges" },
-          "8,2": { object: "badges" },
-          "8,3": { object: "badges" },
-          "9,1": { object: "gems" },
-          "9,4": { object: "chest", subtype: "wood" }
-        }
-      }
     }
-  },
-
-
-
 
   Main: {
     "Treasures in Ice": {
