@@ -53,6 +53,25 @@ window.ZM_SHAFT_DATA = {
 
     "DEEP 3": {
       "Chamber 1": [
+        { shaftType: "Beryl", level: 32, auto: "U-13" },
+        { shaftType: "Cobalt", level: 40, auto: "U-13" },
+        { shaftType: "Elendir", level: 42, auto: "C-14" }
+      ],
+
+      "Chamber 2": [
+        { shaftType: "Lapis Lazuli", level: 47, auto: "U-12" },
+        { shaftType: "Peridot", level: 50, auto: "U-12" },
+        { shaftType: "Tanzanite", level: 53, auto: "C-14" }
+      ],
+
+      "Chamber 3": [
+        { shaftType: "Cyril", level: 57, auto: "U-15" },
+        { shaftType: "Vulcanite", level: 67, auto: "C-14" }
+      ]
+    },
+
+      "DEEP 4": {
+      "Chamber 1": [
         { shaftType: "Beryl", level: 33, auto: "C-14" },
         { shaftType: "Quartz", level: 39, auto: "U-13" },
         { shaftType: "Amber", level: 41, auto: "C-14" }
@@ -69,25 +88,6 @@ window.ZM_SHAFT_DATA = {
         { shaftType: "Silithium", level: 57, auto: "C-14" },
         { shaftType: "Sapphire", level: 60, auto: "C-14" },
         { shaftType: "Morganite", level: 64, auto: "C-14" }
-      ]
-    },
-
-    "DEEP 4": {
-      "Chamber 1": [
-        { shaftType: "Beryl", level: 32, auto: "U-13" },
-        { shaftType: "Cobalt", level: 40, auto: "U-13" },
-        { shaftType: "Elendir", level: 42, auto: "C-14" }
-      ],
-
-      "Chamber 2": [
-        { shaftType: "Lapis Lazuli", level: 47, auto: "U-12" },
-        { shaftType: "Peridot", level: 50, auto: "U-12" },
-        { shaftType: "Tanzanite", level: 53, auto: "C-14" }
-      ],
-
-      "Chamber 3": [
-        { shaftType: "Cyril", level: 57, auto: "U-15" },
-        { shaftType: "Vulcanite", level: 67, auto: "C-14" }
       ]
     }
   },
