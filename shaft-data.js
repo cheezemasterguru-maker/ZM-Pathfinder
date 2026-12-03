@@ -2,25 +2,29 @@ window.ZM_SHAFT_DATA = {
   MainDeep: {
     "DEEP 1": {
       "Chamber 1": [
-        { shaftType: "Beryl", level: 33, auto: "C-14" },
-        { shaftType: "Quartz", level: 39, auto: "U-13" },
-        { shaftType: "Amber", level: 41, auto: "C-14" }
+        { shaftType: "Amber", level: 32, auto: "C-14" },
+        { shaftType: "Ametrine", level: 35, auto: "U-12" }
       ],
 
       "Chamber 2": [
-        { shaftType: "Ametrine", level: 46, auto: "U-12" },
-        { shaftType: "Barite", level: 48, auto: "U-12" },
-        { shaftType: "Obsidian", level: 50, auto: "C-14" },
-        { shaftType: "Sephirot", level: 52, auto: "U-12" }
+        { shaftType: "Barite", level: 44, auto: "C-14" },
+        { shaftType: "Obsidian", level: 46, auto: "U-12" },
+        { shaftType: "Tanzanite", level: 49, auto: "C-14" }
       ],
 
       "Chamber 3": [
-        { shaftType: "Silithium", level: 57, auto: "C-14" },
-        { shaftType: "Sapphire", level: 60, auto: "C-14" },
-        { shaftType: "Morganite", level: 64, auto: "C-14" }
+        { shaftType: "Malachite", level: 54, auto: "U-12" },
+        { shaftType: "Turquoise", level: 56, auto: "C-14" },
+        { shaftType: "Silithium", level: 60, auto: "U-12" }
+      ],
+
+      "Chamber 4": [
+        { shaftType: "Sapphire", level: 61, auto: "U-12" },
+        { shaftType: "Rhodonite", level: 63, auto: "U-12" },
+        { shaftType: "Morganite", level: 65, auto: "C-14" }
       ]
     },
-
+    
     "DEEP 2": {
       "Chamber 1": [
         { shaftType: "Cobalt", level: 32, auto: "C-14" },
@@ -49,26 +53,22 @@ window.ZM_SHAFT_DATA = {
 
     "DEEP 3": {
       "Chamber 1": [
-        { shaftType: "Amber", level: 32, auto: "C-14" },
-        { shaftType: "Ametrine", level: 35, auto: "U-12" }
+        { shaftType: "Beryl", level: 33, auto: "C-14" },
+        { shaftType: "Quartz", level: 39, auto: "U-13" },
+        { shaftType: "Amber", level: 41, auto: "C-14" }
       ],
 
       "Chamber 2": [
-        { shaftType: "Barite", level: 44, auto: "C-14" },
-        { shaftType: "Obsidian", level: 46, auto: "U-12" },
-        { shaftType: "Tanzanite", level: 49, auto: "C-14" }
+        { shaftType: "Ametrine", level: 46, auto: "U-12" },
+        { shaftType: "Barite", level: 48, auto: "U-12" },
+        { shaftType: "Obsidian", level: 50, auto: "C-14" },
+        { shaftType: "Sephirot", level: 52, auto: "U-12" }
       ],
 
       "Chamber 3": [
-        { shaftType: "Malachite", level: 54, auto: "U-12" },
-        { shaftType: "Turquoise", level: 56, auto: "C-14" },
-        { shaftType: "Silithium", level: 60, auto: "U-12" }
-      ],
-
-      "Chamber 4": [
-        { shaftType: "Sapphire", level: 61, auto: "U-12" },
-        { shaftType: "Rhodonite", level: 63, auto: "U-12" },
-        { shaftType: "Morganite", level: 65, auto: "C-14" }
+        { shaftType: "Silithium", level: 57, auto: "C-14" },
+        { shaftType: "Sapphire", level: 60, auto: "C-14" },
+        { shaftType: "Morganite", level: 64, auto: "C-14" }
       ]
     },
 
