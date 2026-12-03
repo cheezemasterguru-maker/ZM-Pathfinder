@@ -1,8 +1,8 @@
 window.ZM_MAP_LIBRARY = {
   MainDeep: {
-    "DEEP 1": ["Chamber 1", "Chamber 2", "Chamber 3"],
+    "DEEP 1": ["Chamber 1", "Chamber 2", "Chamber 3", "Chamber 4"],
     "DEEP 2": ["Chamber 1", "Chamber 2", "Chamber 3", "Chamber 4"],
-    "DEEP 3": ["Chamber 1", "Chamber 2", "Chamber 3", "Chamber 4"],
+    "DEEP 3": ["Chamber 1", "Chamber 2", "Chamber 3"],
     "DEEP 4": ["Chamber 1", "Chamber 2", "Chamber 3"]
   },
 
