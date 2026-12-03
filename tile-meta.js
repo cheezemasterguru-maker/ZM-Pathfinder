@@ -319,7 +319,7 @@ window.ZM_TILE_META = {
           "10,3": { object: "badges" }
         }
       }
-    }
+    },
 
   Main: {
     "Treasures in Ice": {
