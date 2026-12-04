@@ -147,7 +147,7 @@ const LEGACY_TYPE_MAP={
 
 let library=[];
 let state={version:"6",level:4,cols:7,rows:6,pieces:[],selectedId:null,history:[]};
-let pendingType=null,pendingRotated=false;
+let pendingType=null,pendingRotated=false,failedPlacement=null;
 
 const $=id=>document.getElementById(id);
 const key=(version,level,cols,rows)=>`${version}|${level}|${cols}|${rows}`;
@@ -183,9 +183,10 @@ function snapshot(){
   return JSON.parse(JSON.stringify(state.pieces));
 }
 function choose(type){
+  failedPlacement=null;
   const need=config().pieces[type]||0;
   if(count(type)>=need)return;
-  if(pendingType===type){pendingType=null;pendingRotated=false;}
+  if(pendingType===type){pendingType=null;pendingRotated=false;failedPlacement=null;}
   else {pendingType=type;pendingRotated=false;state.selectedId=null;}
   render();
 }
@@ -238,7 +239,7 @@ function render(){
 function clickCell(x,y){
   const p=state.pieces.find(p=>occupied(p).some(c=>c.x===x&&c.y===y));
   if(p){
-    pendingType=null;pendingRotated=false;
+    pendingType=null;pendingRotated=false;failedPlacement=null;
     state.selectedId=p.id;
     render();
     return;
@@ -246,17 +247,21 @@ function clickCell(x,y){
   if(pendingType){
     const type=pendingType;
     if(count(type)>=(config().pieces[type]||0)){
-      pendingType=null;pendingRotated=false;render();return;
+      pendingType=null;pendingRotated=false;failedPlacement=null;render();return;
     }
+    const retry=failedPlacement&&failedPlacement.type===type&&failedPlacement.x===x&&failedPlacement.y===y;
+    const shape=TYPES[type];
+    if(retry&&shape.w!==shape.h)pendingRotated=!pendingRotated;
     const piece={id:crypto.randomUUID(),type,x,y,rotated:pendingRotated};
     if(!canPlace(piece)){
-      setStatus("That piece does not fit here. Select another empty tile or rotate the piece.","error");
+      failedPlacement={type,x,y};
+      setStatus(shape.w===shape.h?"That piece does not fit here. Select another empty tile.":retry?"That orientation does not fit here. Tap again to rotate or select another tile.":"That piece does not fit here. Tap the same tile again to rotate.","error");
       return;
     }
     saveHistory();
     state.pieces.push(piece);
     state.selectedId=piece.id;
-    pendingType=null;pendingRotated=false;
+    pendingType=null;pendingRotated=false;failedPlacement=null;
     render();
     return;
   }
@@ -288,14 +293,14 @@ function saveHistory(){
   if(state.history.length>100)state.history.shift();
 }
 function undo(){
-  pendingType=null;pendingRotated=false;
+  pendingType=null;pendingRotated=false;failedPlacement=null;
   if(!state.history.length){render();return;}
   state.pieces=state.history.pop();
   state.selectedId=null;
   render();
 }
 function clearBoard(){
-  pendingType=null;pendingRotated=false;
+  pendingType=null;pendingRotated=false;failedPlacement=null;
   if(!state.pieces.length){render();return;}
   saveHistory();
   state.pieces=[];
@@ -303,7 +308,7 @@ function clearBoard(){
   render();
 }
 function rotateSelected(){
-  if(pendingType){pendingRotated=!pendingRotated;render();return;}
+  if(pendingType){failedPlacement=null;pendingRotated=!pendingRotated;render();return;}
   const p=state.pieces.find(p=>p.id===state.selectedId);
   if(!p)return;
   saveHistory();
@@ -437,7 +442,7 @@ function renderSaved(){
   });
 }
 function loadTemplate(t){
-  pendingType=null;pendingRotated=false;
+  pendingType=null;pendingRotated=false;failedPlacement=null;
   // Keep the selected game version when loading a shared puzzle.
   const [v,l]=puzzleKey(state.version,state.level);
   if(v!==t.version||l!==t.level){state.version=String(t.version);state.level=Number(t.level);}
@@ -467,7 +472,7 @@ function levels(){
   sel.value=String(state.level);
 }
 function reset(){
-  pendingType=null;pendingRotated=false;
+  pendingType=null;pendingRotated=false;failedPlacement=null;
   dimensionsUI();
   state.pieces=[];
   state.selectedId=null;
