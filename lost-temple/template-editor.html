@@ -155,17 +155,14 @@ const key=(version,level,cols,rows)=>`${version}|${level}|${cols}|${rows}`;
 function config(){
   return CONFIG[state.version][state.level];
 }
-function dimensionMode(){return state.version==="7"&&state.level===7?"seven":state.version==="7"&&state.level===6?"six":state.version!=="5"&&state.level===4?"four":"";}
+function gridOptions(level){return ({4:['7x6','7x8'],5:['8x8','7x8'],6:['8x8','7x8'],7:['8x8','9x9']})[level]||[];}
+function dimensionMode(){return gridOptions(state.level).length?String(state.level):'';}
 function dimensionsUI(){
-  const mode=dimensionMode(),g=$("dimensions");
-  if(mode&&g.dataset.mode!==mode){g.innerHTML=mode==="seven"?'<option value="8x8">8 wide × 8 high</option><option value="9x9">9 wide × 9 high</option>':mode==="six"?'<option value="8x8">8 wide × 8 high</option><option value="7x8">7 wide × 8 high</option>':'<option value="7x6">7 wide × 6 high</option><option value="7x8">7 wide × 8 high</option>';g.dataset.mode=mode;}
+  const mode=dimensionMode(),g=$("dimensions"),options=gridOptions(state.level);
+  if(g.dataset.mode!==mode){g.innerHTML=options.map(d=>{const [c,r]=d.split('x');return `<option value="${d}">${c} wide × ${r} high</option>`;}).join('');g.dataset.mode=mode;}
   $("dimensionsLabel").style.display=mode?"grid":"none";
-  if(dimensionMode()){
-    const [c,r]=$("dimensions").value.split("x").map(Number);
-    state.cols=c;state.rows=r;
-  }else{
-    state.cols=config().cols;state.rows=config().rows;
-  }
+  if(mode){const [c,r]=(options.includes(g.value)?g.value:options[0]).split('x').map(Number);state.cols=c;state.rows=r;}
+  else{state.cols=config().cols;state.rows=config().rows;}
 }
 function count(type){
   return state.pieces.filter(p=>p.type===type).length;
@@ -415,7 +412,7 @@ function normalizeTemplate(raw){
   const counts={};for(const p of pieces)counts[p.type]=(counts[p.type]||0)+1;
   const matches=r=>Object.keys(counts).length===Object.keys(r.pieces).length&&Object.entries(r.pieces).every(([k,n])=>counts[k]===n);
   if(version==='6'&&level===6&&!matches(CONFIG['6'][6])&&matches(CONFIG['6'][5]))out.level=5;
-  const r=CONFIG[out.version][out.level];const validDimensions=out.version==="6"&&out.level===6?cols===rows&&[8,9].includes(cols):out.version==="7"&&out.level===6?[7,8].includes(cols)&&rows===8:cols===r.cols&&(out.level===4?[6,8].includes(rows):rows===r.rows);if(!matches(r)||!validDimensions)return null;
+  const r=CONFIG[out.version][out.level];const validDimensions=out.version==="6"&&out.level===6?['7x8','8x8','9x9'].includes(`${cols}x${rows}`):gridOptions(out.level).length?gridOptions(out.level).includes(`${cols}x${rows}`):cols===r.cols&&rows===r.rows;if(!matches(r)||!validDimensions)return null;
   const used=new Set();for(const p of pieces)for(const c of occupied(p)){const k=c.x+','+c.y;if(c.x<0||c.y<0||c.x>=cols||c.y>=rows||used.has(k))return null;used.add(k);}
   out.familyId=familyIdFor(out);
   return out;
