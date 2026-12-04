@@ -76,6 +76,12 @@ button.primary{background:#136b9c}button.danger{background:#713a43}
 
 <aside>
   <section class="panel">
+    <h2>Reference screenshot</h2>
+    <label>Open image locally<input id="photo" type="file" accept="image/*"></label>
+    <img id="screenshot" alt="Local reference screenshot">
+  </section>
+
+  <section class="panel" style="margin-top:14px">
     <h2>Saved templates</h2>
     <div class="controls">
       <button id="export">Export solver templates.js</button>
@@ -84,12 +90,6 @@ button.primary{background:#136b9c}button.danger{background:#713a43}
     </div>
     <input type="file" id="jsonfile" accept=".json,.js,.txt,application/json,text/javascript,text/plain" hidden>
     <div id="saved"></div>
-  </section>
-
-  <section class="panel" style="margin-top:14px">
-    <h2>Reference screenshot</h2>
-    <label>Open image locally<input id="photo" type="file" accept="image/*"></label>
-    <img id="screenshot" alt="Local reference screenshot">
   </section>
 </aside>
 </main>
