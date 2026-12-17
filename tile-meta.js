@@ -4909,6 +4909,7 @@ window.ZM_TILE_META = {
       "Mine 3": {},
       "Mine 4": {},
       "Mine 5": {},
+      "Mine 6": {},
       "The Deep": {}
     }
   }
